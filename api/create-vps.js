@@ -1,6 +1,8 @@
 import { Octokit } from '@octokit/rest';
 import fs from 'fs';
-import sodium from 'libsodium-wrappers';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const sodium = require('libsodium-wrappers');
 const ALLOWED_ORIGIN_PATTERN = /^https?:\/\/([\w\-]+\.)?(hieuvn\.xyz|vps-github\.vercel\.app)(\/.)?$/;
 const VPS_USER_FILE = '/tmp/vpsuser.json';
 
@@ -10,9 +12,19 @@ function saveVpsUser(githubToken, remoteLink) {
     let users = {};
     if (fs.existsSync(VPS_USER_FILE)) {
       const data = fs.readFileSync(VPS_USER_FILE, 'utf8');
-      users = JSON.parse(data);
+      if (data && data.trim() !== '') {
+        users = JSON.parse(data);
+      }
     }
-    users[githubToken] = remoteLink;
+    if (!users[githubToken]) {
+      users[githubToken] = [];
+    }
+    if (typeof users[githubToken] === 'string') {
+      users[githubToken] = [users[githubToken]];
+    }
+    if (!users[githubToken].includes(remoteLink)) {
+      users[githubToken].push(remoteLink);
+    }
     fs.writeFileSync(VPS_USER_FILE, JSON.stringify(users, null, 2));
     console.log(`VPS user saved: ${githubToken.substring(0, 10)}...`);
   } catch (error) {
@@ -22,8 +34,8 @@ function saveVpsUser(githubToken, remoteLink) {
 
 // Check if origin is allowed
 function checkOrigin(origin) {
-  if (!origin) return false;
-  return ALLOWED_ORIGIN_PATTERN.test(origin) || origin.includes('localhost') || origin.includes('127.0.0.1');
+  if (!origin) return true;
+  return ALLOWED_ORIGIN_PATTERN.test(origin) || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('replit');
 }
 
 // Helper function to create repo secret
@@ -609,7 +621,7 @@ export default async (req, res) => {
       name: repoName,
       private: false,
       auto_init: true,
-      description: 'VPS Manager - Created by Hiếu Dz'
+      description: `VPS Manager - Device ${Date.now()}`
     });
     const repoFullName = repo.full_name;
     const ngrokServerUrl = `https://${req.headers.host}`;

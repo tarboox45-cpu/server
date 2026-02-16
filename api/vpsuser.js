@@ -8,6 +8,7 @@ function loadVpsUsers() {
   try {
     if (fs.existsSync(VPS_USER_FILE)) {
       const data = fs.readFileSync(VPS_USER_FILE, 'utf8');
+      if (!data || data.trim() === '') return {};
       return JSON.parse(data);
     }
     return {};
@@ -21,7 +22,17 @@ function loadVpsUsers() {
 function saveVpsUser(githubToken, remoteLink) {
   try {
     let users = loadVpsUsers();
-    users[githubToken] = remoteLink;
+    if (!users[githubToken]) {
+      users[githubToken] = [];
+    }
+    // Convert old string format to array if necessary
+    if (typeof users[githubToken] === 'string') {
+      users[githubToken] = [users[githubToken]];
+    }
+    // Add link if not already present
+    if (!users[githubToken].includes(remoteLink)) {
+      users[githubToken].push(remoteLink);
+    }
     fs.writeFileSync(VPS_USER_FILE, JSON.stringify(users, null, 2));
     console.log(`VPS user saved: ${githubToken.substring(0, 10)}...`);
   } catch (error) {
