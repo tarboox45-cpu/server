@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VPS Manager - Hiếu Dz | Based on DuckNoVis</title>
+    <title>مدير الـ VPS - نظام إدارة السيرفرات</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,7 +14,7 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Cairo', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
@@ -84,12 +84,6 @@
             margin-bottom: 8px;
         }
 
-        .credits {
-            font-size: 14px;
-            color: #a0aec0;
-            font-style: italic;
-        }
-
         .form-group {
             margin-bottom: 30px;
         }
@@ -102,6 +96,7 @@
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            text-align: right;
         }
 
         .form-input {
@@ -112,6 +107,8 @@
             font-size: 16px;
             transition: all 0.3s ease;
             background: #f8fafc;
+            text-align: left;
+            direction: ltr;
         }
 
         .form-input:focus {
@@ -155,7 +152,7 @@
             border-radius: 50%;
             border-top-color: white;
             animation: spin 1s ease-in-out infinite;
-            margin-right: 10px;
+            margin-left: 10px;
         }
 
         @keyframes spin {
@@ -200,11 +197,12 @@
             margin-bottom: 12px;
             font-size: 14px;
             color: #718096;
+            justify-content: flex-start;
         }
 
         .feature-item i {
             color: #667eea;
-            margin-right: 12px;
+            margin-left: 12px;
             width: 16px;
         }
 
@@ -214,6 +212,7 @@
             background: rgba(102, 126, 234, 0.1);
             border-radius: 12px;
             border: 1px solid rgba(102, 126, 234, 0.2);
+            text-align: right;
         }
 
         .vps-link-title {
@@ -229,10 +228,8 @@
             word-break: break-all;
             font-family: 'Monaco', monospace;
             font-size: 13px;
-        }
-
-        .vps-link-url:hover {
-            text-decoration: underline;
+            direction: ltr;
+            display: block;
         }
 
         .progress-bar {
@@ -301,13 +298,15 @@
             border-radius: 12px;
             margin-bottom: 12px;
             border: 1px solid #e2e8f0;
+            flex-direction: row-reverse;
         }
 
         .user-token {
             font-family: 'Monaco', monospace;
-            font-size: 13px;
+            font-size: 12px;
             color: #4a5568;
             font-weight: 500;
+            direction: ltr;
         }
 
         .user-link {
@@ -316,24 +315,14 @@
             font-size: 13px;
         }
 
-        .user-link:hover {
-            text-decoration: underline;
-        }
-
         @media (max-width: 600px) {
             .container {
                 padding: 30px 20px;
                 margin: 10px;
             }
-
-            .title {
-                font-size: 24px;
-            }
-
             .user-item {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
+                align-items: flex-end;
             }
         }
     </style>
@@ -344,84 +333,52 @@
             <div class="logo">
                 <i class="fas fa-server"></i>
             </div>
-            <h1 class="title">VPS Manager</h1>
-            <p class="subtitle">Developed by <strong>Hiếuz And DuckNoVis</strong></p>
-            <p class="credits">Based on DuckNoVis Technology</p>
+            <h1 class="title">مدير الـ VPS</h1>
+            <p class="subtitle">تم التطوير بواسطة <strong>Hiếu Dz & DuckNoVis</strong></p>
         </div>
 
         <div class="nav-tabs">
             <button class="nav-tab active" onclick="switchTab('create')">
-                <i class="fas fa-plus-circle"></i> Tạo VPS
+                <i class="fas fa-plus-circle"></i> إنشاء VPS
             </button>
             <button class="nav-tab" onclick="switchTab('manage')">
-                <i class="fas fa-list"></i> Quản lý
+                <i class="fas fa-tasks"></i> الإدارة
             </button>
         </div>
 
-        <!-- Create VPS Tab -->
         <div id="create-tab" class="tab-content active">
             <form id="vpsForm">
                 <div class="form-group">
-                    <label class="form-label">
-                        <i class="fab fa-github"></i> GitHub Token
-                    </label>
-                    <input 
-                        type="password" 
-                        id="githubToken" 
-                        class="form-input" 
-                        placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-                        required
-                    >
+                    <label class="form-label">رابط GitHub Token</label>
+                    <input type="password" id="githubToken" class="form-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required>
                 </div>
-
                 <button type="submit" class="create-btn" id="createBtn">
-                    <i class="fas fa-rocket"></i> Tạo VPS Windows
+                    <i class="fas fa-rocket"></i> بدء إنشاء السيرفر
                 </button>
-
                 <div class="progress-bar" id="progressBar" style="display: none;">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
             </form>
-
             <div id="statusMessage"></div>
             <div id="vpsLink"></div>
-
             <div class="feature-list">
-                <div class="feature-item">
-                    <i class="fas fa-desktop"></i>
-                    Windows Server với GUI đầy đủ
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-globe"></i>
-                    Truy cập qua noVNC (Web-based)
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-clock"></i>
-                    Thời gian hoạt động: 5.5 giờ
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-sync-alt"></i>
-                    Tự động khởi động lại
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-shield-alt"></i>
-                    Bảo mật với mật khẩu: hieudz
-                </div>
+                <div class="feature-item"><i class="fas fa-desktop"></i> ويندوز سيرفر بواجهة كاملة</div>
+                <div class="feature-item"><i class="fas fa-globe"></i> وصول عبر المتصفح (noVNC)</div>
+                <div class="feature-item"><i class="fas fa-clock"></i> وقت التشغيل: 5.5 ساعة</div>
+                <div class="feature-item"><i class="fas fa-sync-alt"></i> إعادة تشغيل تلقائية</div>
+                <div class="feature-item"><i class="fas fa-shield-alt"></i> كلمة المرور: hieudz</div>
             </div>
         </div>
 
-        <!-- Manage VPS Tab -->
         <div id="manage-tab" class="tab-content">
             <div style="text-align: center; margin-bottom: 20px;">
                 <button onclick="loadVpsUsers()" class="create-btn" style="width: auto; padding: 12px 24px;">
-                    <i class="fas fa-sync-alt"></i> Làm mới danh sách
+                    <i class="fas fa-sync-alt"></i> تحديث القائمة
                 </button>
             </div>
-            
             <div id="usersList">
                 <div style="text-align: center; padding: 40px; color: #718096;">
-                    <i class="fas fa-server" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
-                    <p>Nhấn "Làm mới danh sách" để xem các VPS đang hoạt động</p>
+                    <p>اضغط تحديث لمشاهدة السيرفرات النشطة</p>
                 </div>
             </div>
         </div>
@@ -429,210 +386,90 @@
 
     <script>
         const API_BASE = '/api';
-        
-        // Tab switching
         function switchTab(tab) {
-            // Remove active class from all tabs and content
             document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            
-            // Add active class to selected tab and content
-            event.target.classList.add('active');
+            event.currentTarget.classList.add('active');
             document.getElementById(tab + '-tab').classList.add('active');
         }
-
-        // Progress bar animation
         function updateProgress(percent) {
-            const progressBar = document.getElementById('progressBar');
-            const progressFill = document.getElementById('progressFill');
-            
-            progressBar.style.display = 'block';
-            progressFill.style.width = percent + '%';
+            document.getElementById('progressBar').style.display = 'block';
+            document.getElementById('progressFill').style.width = percent + '%';
         }
-
-        // Status message display
         function showStatus(message, type = 'info') {
-            const statusDiv = document.getElementById('statusMessage');
-            statusDiv.innerHTML = `<div class="status-message status-${type}">
-                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
-                ${message}
-            </div>`;
+            document.getElementById('statusMessage').innerHTML = `<div class="status-message status-${type}">${message}</div>`;
         }
-
-        // Display VPS link
-        function showVpsLink(url) {
+        function showVpsLink(links) {
             const linkDiv = document.getElementById('vpsLink');
-            linkDiv.innerHTML = `
+            const linksArray = Array.isArray(links) ? links : [links];
+            linkDiv.innerHTML = linksArray.map(url => `
                 <div class="vps-link">
-                    <div class="vps-link-title">
-                        <i class="fas fa-external-link-alt"></i> VPS của bạn đã sẵn sàng!
-                    </div>
+                    <div class="vps-link-title">جاهز للاتصال!</div>
                     <a href="${url}" target="_blank" class="vps-link-url">${url}</a>
-                    <div style="margin-top: 12px; font-size: 13px; color: #718096;">
-                        <i class="fas fa-key"></i> Mật khẩu VNC: <strong>hieudz</strong>
-                    </div>
+                    <div style="margin-top:10px">كلمة السر: <strong>hieudz</strong></div>
                 </div>
-            `;
+            `).join('');
         }
-
-        // Form submission
         document.getElementById('vpsForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
             const githubToken = document.getElementById('githubToken').value;
             const createBtn = document.getElementById('createBtn');
-            const originalBtnText = createBtn.innerHTML;
-            
-            if (!githubToken) {
-                showStatus('Vui lòng nhập GitHub Token!', 'error');
-                return;
-            }
-
-            // Validate GitHub token format
             if (!githubToken.startsWith('ghp_') && !githubToken.startsWith('github_pat_')) {
-                showStatus('GitHub Token không hợp lệ! Token phải bắt đầu bằng "ghp_" hoặc "github_pat_"', 'error');
-                return;
+                showStatus('التوكن غير صحيح!', 'error'); return;
             }
-
             try {
-                // Update UI
-                createBtn.disabled = true;
-                createBtn.innerHTML = '<span class="loading-spinner"></span>Đang tạo VPS...';
-                showStatus('Đang khởi tạo repository và workflow...', 'info');
-                updateProgress(10);
-
-                // API call
+                createBtn.disabled = true; createBtn.innerHTML = 'جاري المعالجة...';
+                updateProgress(20);
                 const response = await fetch(`${API_BASE}/create-vps`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        github_token: githubToken
-                    })
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({github_token: githubToken})
                 });
-
                 const data = await response.json();
-                updateProgress(30);
-
                 if (response.ok) {
-                    showStatus(`✅ VPS đang được khởi tạo! Repository: ${data.repository}`, 'success');
-                    updateProgress(50);
-                    
-                    // Poll for VPS status
+                    showStatus('✅ بدأت العملية بنجاح! جاري الانتشار...', 'success');
                     pollVpsStatus(githubToken);
-                } else {
-                    throw new Error(data.error || 'Có lỗi xảy ra khi tạo VPS');
-                }
-
-            } catch (error) {
-                console.error('Error:', error);
-                showStatus(`❌ Lỗi: ${error.message}`, 'error');
-                updateProgress(0);
-            } finally {
-                createBtn.disabled = false;
-                createBtn.innerHTML = originalBtnText;
-            }
+                } else throw new Error(data.error);
+            } catch (e) { showStatus('❌ خطأ: ' + e.message, 'error'); }
+            finally { createBtn.disabled = false; createBtn.innerHTML = 'بدء إنشاء السيرفر'; }
         });
-
-        // Poll VPS status
-        async function pollVpsStatus(githubToken) {
-            const maxAttempts = 30; // 5 minutes
+        async function pollVpsStatus(token) {
             let attempts = 0;
-
-            const pollInterval = setInterval(async () => {
-                attempts++;
-                updateProgress(50 + (attempts * 1.5));
-
+            const interval = setInterval(async () => {
+                attempts++; updateProgress(30 + (attempts * 2));
                 try {
-                    const response = await fetch(`${API_BASE}/vpsuser`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            github_token: githubToken
-                        })
+                    const res = await fetch(`${API_BASE}/vpsuser`, {
+                        method: 'POST', headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({github_token: token})
                     });
-
-                    const data = await response.json();
-
-                    if (response.ok && data.remote_link && !data.remote_link.includes('TUNNEL_FAILED')) {
-                        clearInterval(pollInterval);
-                        updateProgress(100);
-                        showStatus('🎉 VPS đã sẵn sàng! Đang chuyển hướng...', 'success');
-                        showVpsLink(data.remote_link);
-                        
-                        // Auto open VPS in new tab after 3 seconds
-                        setTimeout(() => {
-                            window.open(data.remote_link, '_blank');
-                        }, 3000);
-                    } else if (attempts >= maxAttempts) {
-                        clearInterval(pollInterval);
-                        showStatus('⏰ Timeout: VPS có thể vẫn đang khởi động. Vui lòng kiểm tra lại sau vài phút.', 'error');
-                        updateProgress(0);
-                    } else {
-                        showStatus(`🔄 Đang chờ VPS khởi động... (${attempts}/${maxAttempts})`, 'info');
+                    const data = await res.json();
+                    if (res.ok && data.remote_link) {
+                        const links = Array.isArray(data.remote_link) ? data.remote_link : [data.remote_link];
+                        if (links.length > 0) {
+                            clearInterval(interval); updateProgress(100);
+                            showVpsLink(links);
+                            window.open(links[links.length-1], '_blank');
+                        }
                     }
-
-                } catch (error) {
-                    console.log(`Poll attempt ${attempts} failed:`, error);
-                    if (attempts >= maxAttempts) {
-                        clearInterval(pollInterval);
-                        showStatus('❌ Không thể kết nối tới server. VPS có thể vẫn đang khởi động.', 'error');
-                        updateProgress(0);
-                    }
-                }
-            }, 10000); // Check every 10 seconds
+                } catch (e) {}
+                if (attempts > 50) clearInterval(interval);
+            }, 10000);
         }
-
-        // Load VPS users list
         async function loadVpsUsers() {
-            const usersList = document.getElementById('usersList');
-            usersList.innerHTML = '<div style="text-align: center; padding: 20px;"><span class="loading-spinner"></span> Đang tải...</div>';
-
+            const list = document.getElementById('usersList');
+            list.innerHTML = 'جاري التحميل...';
             try {
-                const response = await fetch(`${API_BASE}/vpsuser`);
-                const data = await response.json();
-
-                if (response.ok && data.users && data.users.length > 0) {
-                    usersList.innerHTML = `
-                        <div style="margin-bottom: 20px; text-align: center; color: #4a5568;">
-                            <strong>${data.total}</strong> VPS đang hoạt động
-                        </div>
-                        <div class="user-list">
-                            ${data.users.map(user => `
-                                <div class="user-item">
-                                    <div class="user-token">${user.token}</div>
-                                    <a href="${user.link}" target="_blank" class="user-link">
-                                        <i class="fas fa-external-link-alt"></i> Truy cập VPS
-                                    </a>
-                                </div>
-                            `).join('')}
-                        </div>
-                    `;
-                } else {
-                    usersList.innerHTML = `
-                        <div style="text-align: center; padding: 40px; color: #718096;">
-                            <i class="fas fa-server" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
-                            <p>Chưa có VPS nào đang hoạt động</p>
-                        </div>
-                    `;
-                }
-            } catch (error) {
-                console.error('Error loading VPS users:', error);
-                usersList.innerHTML = `
-                    <div style="text-align: center; padding: 40px; color: #e53e3e;">
-                        <i class="fas fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
-                        <p>Lỗi khi tải danh sách VPS</p>
-                    </div>
-                `;
-            }
+                const res = await fetch(`${API_BASE}/vpsuser`);
+                const data = await res.json();
+                if (res.ok && data.users.length > 0) {
+                    let html = '<div class="user-list">';
+                    data.users.forEach(u => {
+                        const links = Array.isArray(u.link) ? u.link : [u.link];
+                        links.forEach(l => html += `<div class="user-item"><span class="user-token">${u.token}</span><a href="${l}" target="_blank" class="user-link">دخول السيرفر</a></div>`);
+                    });
+                    list.innerHTML = html + '</div>';
+                } else list.innerHTML = 'لا توجد سيرفرات نشطة حالياً';
+            } catch (e) { list.innerHTML = 'فشل في جلب البيانات'; }
         }
-
-        // Auto-focus GitHub token input
-        document.getElementById('githubToken').focus();
     </script>
 </body>
 </html>
-                
