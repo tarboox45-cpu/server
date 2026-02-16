@@ -2,14 +2,16 @@
   "name": "vps-manager",
   "version": "1.0.0",
   "description": "VPS Management System by Hiếu Dz - Based on DuckNoVis",
-  "main": "api/create-vps.js",
+  "main": "server.js",
   "type": "module",
   "scripts": {
-    "dev": "vercel dev"
+    "dev": "node server.js",
+    "start": "node server.js"
   },
   "dependencies": {
-    "@octokit/rest": "^21.0.1",
-    "libsodium-wrappers": "^0.7.13"
+    "@octokit/rest": "^21.1.1",
+    "express": "^5.2.1",
+    "libsodium-wrappers": "^0.7.16"
   },
   "engines": {
     "node": "22.x"
